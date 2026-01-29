@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1769605394953,
+    "createdAt": "2026-01-28T13:03:14.953Z",
+    "updatedAt": "2026-01-28T17:22:44.964Z",
+    "status": "Closed",
+    "priority": "Low",
+    "messages": [
+      {
+        "from": "jay@gmail.com",
+        "message": "solved",
+        "createdAt": "2026-01-28T17:21:51.960Z"
+      }
+    ],
+    "email": "sai@gmail.com",
+    "subject": "fb",
+    "description": "vrjfn",
+    "assignee": "jay@gmail.com"
+  },
+  {
+    "id": 1769605404273,
+    "createdAt": "2026-01-28T13:03:24.273Z",
+    "updatedAt": "2026-01-28T13:03:24.273Z",
+    "status": "Open",
+    "priority": "Low",
+    "messages": [],
+    "email": "sai@gmail.com",
+    "subject": "vnb",
+    "description": "bnf"
+  },
+  {
+    "id": 1769605766617,
+    "createdAt": "2026-01-28T13:09:26.617Z",
+    "updatedAt": "2026-01-28T13:09:26.617Z",
+    "status": "Open",
+    "priority": "Low",
+    "messages": [],
+    "email": "sai@gmail.com",
+    "subject": "hi",
+    "description": "jh,"
+  },
+  {
+    "id": 1769606044280,
+    "createdAt": "2026-01-28T13:14:04.280Z",
+    "updatedAt": "2026-01-28T13:14:04.280Z",
+    "status": "Open",
+    "priority": "Low",
+    "messages": [],
+    "assignee": null,
+    "email": "sai@gmail.com",
+    "subject": "cnrr",
+    "description": "dd"
+  },
+  {
+    "id": 1769614430690,
+    "createdAt": "2026-01-28T15:33:50.690Z",
+    "updatedAt": "2026-01-28T15:33:50.690Z",
+    "status": "Open",
+    "priority": "Low",
+    "messages": [],
+    "assignee": null,
+    "email": "sai@gmail.com",
+    "subject": "hii",
+    "description": "hlo"
+  }
+]

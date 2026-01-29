@@ -1,0 +1,19 @@
+[
+  {
+    "id": 1769604836250,
+    "email": "vikky@gmail.com",
+    "password": "c045a340bdbbf48fa2eb68eac2114b04b3803922352a8c4e6a1fbc0e5b6d408b"
+  },
+  {
+    "id": 1769614706349,
+    "email": "sai@gmail.com",
+    "password": "83eb5874f315bf4b4dbf7d42d5c9986dc6cba30a9c259fe38aa754df1d6fba92",
+    "role": "agent"
+  },
+  {
+    "id": 1769615079190,
+    "email": "jay@gmail.com",
+    "password": "bfef4adc39f01b033fe749bb5f28f10b581fef319d34445d21a7bc63fe732fa3",
+    "role": "agent"
+  }
+]

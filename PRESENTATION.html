@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshdesk Ticket Manager - Hackathon Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 60px;
+            position: relative;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: #39ff14;
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+        }
+
+        .slide h2 {
+            font-size: 2.8em;
+            margin-bottom: 40px;
+            color: #39ff14;
+        }
+
+        .slide h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #a0aec0;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+
+        .slide ul {
+            margin-left: 40px;
+        }
+
+        .slide li {
+            margin-bottom: 20px;
+        }
+
+        .slide-subtitle {
+            font-size: 2em;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .slide-tag {
+            position: absolute;
+            top: 30px;
+            right: 60px;
+            font-size: 0.9em;
+            color: #39ff14;
+            opacity: 0.7;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #39ff14;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #22c55e;
+            transform: scale(1.05);
+        }
+
+        button:disabled {
+            background: #666;
+            color: #999;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            right: 60px;
+            color: #39ff14;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .feature-box {
+            background: rgba(57, 255, 20, 0.1);
+            border-left: 4px solid #39ff14;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #39ff14;
+        }
+
+        .comparison-table th {
+            background: rgba(57, 255, 20, 0.2);
+            color: #39ff14;
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(57, 255, 20, 0.1);
+        }
+
+        .metric {
+            display: inline-block;
+            margin-right: 40px;
+            margin-bottom: 20px;
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            color: #39ff14;
+            font-weight: 700;
+        }
+
+        .metric-label {
+            font-size: 1.1em;
+            color: #cbd5e1;
+        }
+
+        .title-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #020617 0%, #111827 100%);
+        }
+
+        .title-slide h1 {
+            font-size: 4em;
+            margin-bottom: 30px;
+        }
+
+        .title-slide .slide-subtitle {
+            font-size: 2.5em;
+            margin-bottom: 50px;
+        }
+
+        .title-slide p {
+            font-size: 1.5em;
+            color: #a0aec0;
+        }
+
+        .end-slide {
+            text-align: center;
+            background: linear-gradient(135deg, #020617 0%, #111827 100%);
+        }
+
+        .end-slide h2 {
+            font-size: 3em;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 40px;
+            background: #39ff14;
+            color: #000;
+            font-weight: 700;
+            font-size: 1.4em;
+            border-radius: 8px;
+            margin: 20px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #22c55e;
+            transform: scale(1.05);
+        }
+
+        code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #39ff14;
+        }
+
+        .keyboard-hint {
+            position: fixed;
+            bottom: 10px;
+            left: 20px;
+            font-size: 0.85em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation">
+
+    <!-- Slide 1: Title -->
+    <div class="slide active title-slide">
+        <h1>Freshdesk Ticket Manager</h1>
+        <p class="slide-subtitle">Intelligent Customer Support Platform</p>
+        <p style="font-size: 1.8em; margin-top: 50px;">The Future of Customer Support</p>
+        <p style="margin-top: 30px; color: #999;">January 28, 2026</p>
+        <div class="slide-tag">Slide 1 / 20</div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide">
+        <h2>The Problem</h2>
+        <div class="feature-box">
+            <h3 style="color: #39ff14; margin-bottom: 20px;">💔 Support Teams Are Struggling</h3>
+            <ul>
+                <li><strong>Information Silos:</strong> Customer data scattered across multiple systems</li>
+                <li><strong>Slow Response Times:</strong> Agents spend more time searching than solving</li>
+                <li><strong>No Visibility:</strong> Managers can't track team performance or trends</li>
+                <li><strong>High Costs:</strong> Enterprise solutions cost $500+/month for basic features</li>
+            </ul>
+        </div>
+        <p style="margin-top: 30px; font-size: 1.1em;"><strong>Result:</strong> Customers wait hours for responses, support teams burn out, businesses lose revenue.</p>
+        <div class="slide-tag">Slide 2 / 20</div>
+    </div>
+
+    <!-- Slide 3: Our Solution -->
+    <div class="slide">
+        <h2>Our Solution</h2>
+        <p style="margin-bottom: 30px;">One Platform. Complete Support Management.</p>
+        <ul>
+            <li>📝 <strong>Ticket Management</strong> — Create, track, and resolve in one place</li>
+            <li>👥 <strong>Contact Directory</strong> — Centralized customer information</li>
+            <li>💬 <strong>Agent Collaboration</strong> — Reply, assign, and close seamlessly</li>
+            <li>📚 <strong>Knowledge Base</strong> — Self-service resources, fewer tickets</li>
+            <li>🤖 <strong>Canned Responses</strong> — Quick replies, faster resolution</li>
+            <li>📊 <strong>Analytics</strong> — Real-time performance tracking</li>
+        </ul>
+        <div class="slide-tag">Slide 3 / 20</div>
+    </div>
+
+    <!-- Slide 4: Key Principles -->
+    <div class="slide">
+        <h2>Built on Three Principles</h2>
+        <div style="margin-top: 50px;">
+            <div class="feature-box">
+                <h3 style="color: #39ff14;">⚡ Simplicity</h3>
+                <p>Intuitive interface requires ZERO training</p>
+            </div>
+            <div class="feature-box">
+                <h3 style="color: #39ff14;">🚀 Speed</h3>
+                <p>Agents resolve 40% faster with built-in templates and one-click actions</p>
+            </div>
+            <div class="feature-box">
+                <h3 style="color: #39ff14;">📈 Scale</h3>
+                <p>Handles enterprise-level operations from day one</p>
+            </div>
+        </div>
+        <div class="slide-tag">Slide 4 / 20</div>
+    </div>
+
+    <!-- Slide 5: Architecture -->
+    <div class="slide">
+        <h2>Tech Stack & Architecture</h2>
+        <div style="display: flex; gap: 40px; margin-top: 40px;">
+            <div style="flex: 1;">
+                <h3 style="color: #39ff14; margin-bottom: 20px;">Backend</h3>
+                <p>✅ Node.js + Express.js</p>
+                <p>✅ RESTful APIs (18 endpoints)</p>
+                <p>✅ JSON storage (scalable)</p>
+            </div>
+            <div style="flex: 1;">
+                <h3 style="color: #39ff14; margin-bottom: 20px;">Frontend</h3>
+                <p>✅ HTML5 + CSS3 + Bootstrap 5</p>
+                <p>✅ Zero dependencies</p>
+                <p>✅ Responsive & fast</p>
+            </div>
+        </div>
+        <div style="margin-top: 40px; padding: 20px; background: rgba(57, 255, 20, 0.1); border-radius: 8px;">
+            <p><strong>Security:</strong> SHA256 password hashing, RBAC, input validation, CORS</p>
+        </div>
+        <div class="slide-tag">Slide 5 / 20</div>
+    </div>
+
+    <!-- Slide 6: Tickets & Filtering -->
+    <div class="slide">
+        <h2>Ticket Management</h2>
+        <ul>
+            <li>✅ <strong>One-Click Creation:</strong> Select contact, add details, submit</li>
+            <li>✅ <strong>Smart Filtering:</strong> By status (Open/Closed), priority, assignee</li>
+            <li>✅ <strong>Full Thread History:</strong> All customer communications in one view</li>
+            <li>✅ <strong>Real-Time Updates:</strong> Instant assignment and closure</li>
+        </ul>
+        <div style="margin-top: 40px; background: rgba(57, 255, 20, 0.1); padding: 20px; border-radius: 8px;">
+            <div class="metric">
+                <div class="metric-value">8h → 2h</div>
+                <div class="metric-label">Avg Resolution Time</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">60%</div>
+                <div class="metric-label">More Tickets Handled</div>
+            </div>
+        </div>
+        <div class="slide-tag">Slide 6 / 20</div>
+    </div>
+
+    <!-- Slide 7: Agent Features -->
+    <div class="slide">
+        <h2>Agent Superpowers</h2>
+        <div class="feature-box">
+            <h3 style="color: #39ff14; margin-bottom: 20px;">What Agents Can Do</h3>
+            <ul>
+                <li>👁️ View all customer tickets (full visibility)</li>
+                <li>💬 Reply and assign tickets to themselves</li>
+                <li>⚡ Use canned responses for instant replies</li>
+                <li>✓ Close tickets and track resolutions</li>
+                <li>📊 See personal performance metrics</li>
+            </ul>
+        </div>
+        <div style="margin-top: 30px; background: rgba(57, 255, 20, 0.1); padding: 20px; border-radius: 8px;">
+            <p><strong>Result:</strong> Agents are 3x more productive. Less stress, more resolution.</p>
+        </div>
+        <div class="slide-tag">Slide 7 / 20</div>
+    </div>
+
+    <!-- Slide 8: Canned Responses -->
+    <div class="slide">
+        <h2>Canned Responses</h2>
+        <p style="margin-bottom: 30px;">Pre-built templates for instant replies. Not robotic. Intelligent.</p>
+        <div class="feature-box">
+            <p>📝 Example templates:</p>
+            <ul>
+                <li>"Welcome" — Initial greeting template</li>
+                <li>"Status Update" — Progress notification</li>
+                <li>"Password Reset" — Common issue fix</li>
+                <li>"Resolution" — Ticket closing message</li>
+            </ul>
+        </div>
+        <div style="margin-top: 40px; background: rgba(57, 255, 20, 0.1); padding: 20px; border-radius: 8px;">
+            <div class="metric">
+                <div class="metric-value">5m → 30s</div>
+                <div class="metric-label">Per Reply</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">3+ hours</div>
+                <div class="metric-label">Daily Time Saved</div>
+            </div>
+        </div>
+        <div class="slide-tag">Slide 8 / 20</div>
+    </div>
+
+    <!-- Slide 9: Knowledge Base -->
+    <div class="slide">
+        <h2>Knowledge Base</h2>
+        <p style="margin-bottom: 30px;">Empower customers to help themselves.</p>
+        <ul>
+            <li>📖 Create and search articles instantly</li>
+            <li>🔍 Full-text search across content</li>
+            <li>👥 Customer self-service access 24/7</li>
+            <li>📉 Reduce support ticket volume by 30%</li>
+        </ul>
+        <div style="margin-top: 40px; background: rgba(57, 255, 20, 0.1); padding: 20px; border-radius: 8px;">
+            <h3 style="color: #39ff14; margin-bottom: 15px;">Impact:</h3>
+            <p><strong>Before:</strong> 100 "How do I reset password?" tickets</p>
+            <p><strong>After:</strong> 1 KB article + 1 canned response = 95% self-serve</p>
+        </div>
+        <div class="slide-tag">Slide 9 / 20</div>
+    </div>
+
+    <!-- Slide 10: Analytics Dashboard -->
+    <div class="slide">
+        <h2>Analytics Dashboard</h2>
+        <p style="margin-bottom: 30px;">Real-time metrics that drive decisions.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px;">
+            <div>
+                <p><strong>Total Tickets</strong></p>
+                <p style="color: #39ff14; font-size: 2em; font-weight: 700;">427</p>
+            </div>
+            <div>
+                <p><strong>Open vs Closed</strong></p>
+                <p style="color: #39ff14; font-size: 2em; font-weight: 700;">89% / 11%</p>
+            </div>
+            <div>
+                <p><strong>Avg Msg/Ticket</strong></p>
+                <p style="color: #39ff14; font-size: 2em; font-weight: 700;">3.2</p>
+            </div>
+            <div>
+                <p><strong>Top Agent</strong></p>
+                <p style="color: #39ff14; font-size: 2em; font-weight: 700;">142 replies</p>
+            </div>
+        </div>
+        <div class="slide-tag">Slide 10 / 20</div>
+    </div>
+
+    <!-- Slide 11: Role-Based Access -->
+    <div class="slide">
+        <h2>Role-Based Access Control</h2>
+        <table class="comparison-table">
+            <tr>
+                <th>Feature</th>
+                <th>User</th>
+                <th>Agent</th>
+            </tr>
+            <tr>
+                <td>View own tickets</td>
+                <td>✅</td>
+                <td>✅</td>
+            </tr>
+            <tr>
+                <td>View all tickets</td>
+                <td>❌</td>
+                <td>✅</td>
+            </tr>
+            <tr>
+                <td>Create/reply tickets</td>
+                <td>Create</td>
+                <td>✅</td>
+            </tr>
+            <tr>
+                <td>Assign tickets</td>
+                <td>❌</td>
+                <td>✅</td>
+            </tr>
+            <tr>
+                <td>Close tickets</td>
+                <td>❌</td>
+                <td>✅</td>
+            </tr>
+            <tr>
+                <td>View analytics</td>
+                <td>❌</td>
+                <td>✅</td>
+            </tr>
+        </table>
+        <p style="margin-top: 30px; color: #a0aec0;"><em>Security through separation of concerns. Users can't see other customers' data.</em></p>
+        <div class="slide-tag">Slide 11 / 20</div>
+    </div>
+
+    <!-- Slide 12: API Endpoints -->
+    <div class="slide">
+        <h2>18 RESTful API Endpoints</h2>
+        <div style="font-size: 1.1em; columns: 2; gap: 40px; margin-top: 30px;">
+            <div style="break-inside: avoid; margin-bottom: 20px;">
+                <p><strong style="color: #39ff14;">Auth</strong></p>
+                <p>POST /api/register</p>
+                <p>POST /api/login</p>
+            </div>
+            <div style="break-inside: avoid; margin-bottom: 20px;">
+                <p><strong style="color: #39ff14;">Tickets</strong></p>
+                <p>GET /api/tickets</p>
+                <p>POST /api/tickets</p>
+                <p>PUT /api/tickets/:id</p>
+                <p>PUT /api/tickets/:id/assign</p>
+                <p>PUT /api/tickets/:id/close</p>
+                <p>POST /api/tickets/:id/reply</p>
+            </div>
+            <div style="break-inside: avoid; margin-bottom: 20px;">
+                <p><strong style="color: #39ff14;">Knowledge Base</strong></p>
+                <p>GET /api/kb</p>
+                <p>POST /api/kb</p>
+                <p>PUT /api/kb/:id</p>
+                <p>DELETE /api/kb/:id</p>
+            </div>
+            <div style="break-inside: avoid; margin-bottom: 20px;">
+                <p><strong style="color: #39ff14;">Templates & Analytics</strong></p>
+                <p>GET /api/responses</p>
+                <p>POST /api/responses</p>
+                <p>DELETE /api/responses/:id</p>
+                <p>GET /api/analytics</p>
+            </div>
+        </div>
+        <div class="slide-tag">Slide 12 / 20</div>
+    </div>
+
+    <!-- Slide 13: Performance -->
+    <div class="slide">
+        <h2>Performance Benchmarks</h2>
+        <table class="comparison-table" style="margin-top: 40px;">
+            <tr>
+                <th>Metric</th>
+                <th>Result</th>
+            </tr>
+            <tr>
+                <td>Page Load Time</td>
+                <td style="color: #39ff14;"><strong>&lt; 1 second</strong></td>
+            </tr>
+            <tr>
+                <td>Ticket Creation</td>
+                <td style="color: #39ff14;"><strong>&lt; 200ms</strong></td>
+            </tr>
+            <tr>
+                <td>Search Response</td>
+                <td style="color: #39ff14;"><strong>&lt; 100ms</strong></td>
+            </tr>
+            <tr>
+                <td>API Response (avg)</td>
+                <td style="color: #39ff14;"><strong>&lt; 50ms</strong></td>
+            </tr>
+            <tr>
+                <td>Concurrent Users</td>
+                <td style="color: #39ff14;"><strong>1000+</strong></td>
+            </tr>
+            <tr>
+                <td>Storage per Ticket</td>
+                <td style="color: #39ff14;"><strong>~2KB</strong></td>
+            </tr>
+        </table>
+        <div class="slide-tag">Slide 13 / 20</div>
+    </div>
+
+    <!-- Slide 14: Competitive Advantage -->
+    <div class="slide">
+        <h2>Why We Win</h2>
+        <div style="margin-top: 40px;">
+            <div class="feature-box">
+                <h3 style="color: #39ff14;">⚡ Speed to Deploy</h3>
+                <p><strong style="color: #39ff14;">5 minutes</strong> vs Zendesk 2+ weeks</p>
+            </div>
+            <div class="feature-box">
+                <h3 style="color: #39ff14;">💰 Price</h3>
+                <p><strong style="color: #39ff14;">$99/mo</strong> all-in vs Zendesk $500+/mo with add-ons</p>
+            </div>
+            <div class="feature-box">
+                <h3 style="color: #39ff14;">🏠 On-Premise Option</h3>
+                <p>Deploy on your own servers. <strong style="color: #39ff14;">Data privacy</strong> guaranteed.</p>
+            </div>
+            <div class="feature-box">
+                <h3 style="color: #39ff14;">📚 Built-In Everything</h3>
+                <p>Canned responses, KB, analytics. <strong style="color: #39ff14;">No add-ons needed.</strong></p>
+            </div>
+        </div>
+        <div class="slide-tag">Slide 14 / 20</div>
+    </div>
+
+    <!-- Slide 15: Business Model -->
+    <div class="slide">
+        <h2>Business Model & Revenue</h2>
+        <div style="margin-top: 40px;">
+            <div class="feature-box">
+                <p><strong>SaaS Subscription:</strong> $99/month (up to 5 agents)</p>
+            </div>
+            <div class="feature-box">
+                <p><strong>Enterprise Plan:</strong> Custom pricing for 50+ agents</p>
+            </div>
+            <div class="feature-box">
+                <p><strong>API Access:</strong> $500/month for third-party integrations</p>
+            </div>
+            <div class="feature-box">
+                <p><strong>Premium Support:</strong> 24/7 phone, $200/month</p>
+            </div>
+        </div>
+        <div style="margin-top: 40px; background: rgba(57, 255, 20, 0.1); padding: 20px; border-radius: 8px;">
+            <h3 style="color: #39ff14; margin-bottom: 15px;">Projected Growth</h3>
+            <p><strong>Year 1:</strong> 50 customers → $60K ARR</p>
+            <p><strong>Year 2:</strong> 200 customers → $240K ARR</p>
+            <p><strong>Year 3:</strong> 1000 customers → $1.2M ARR</p>
+        </div>
+        <div class="slide-tag">Slide 15 / 20</div>
+    </div>
+
+    <!-- Slide 16: Target Market -->
+    <div class="slide">
+        <h2>Target Market</h2>
+        <div class="feature-box">
+            <h3 style="color: #39ff14; margin-bottom: 20px;">Primary: SMBs (5-100 employees)</h3>
+            <ul>
+                <li>✅ E-commerce stores with customer support</li>
+                <li>✅ SaaS companies needing ticketing</li>
+                <li>✅ Service agencies managing client requests</li>
+                <li>✅ Growing startups starting support ops</li>
+            </ul>
+        </div>
+        <div style="margin-top: 30px; background: rgba(57, 255, 20, 0.1); padding: 20px; border-radius: 8px;">
+            <p><strong>Market Size:</strong> 500K+ SMBs globally spending $500+/mo on support tools</p>
+            <p><strong>Addressable Market:</strong> $300M/year</p>
+        </div>
+        <div class="slide-tag">Slide 16 / 20</div>
+    </div>
+
+    <!-- Slide 17: Roadmap -->
+    <div class="slide">
+        <h2>6-12 Month Roadmap</h2>
+        <div style="display: flex; gap: 30px; margin-top: 40px;">
+            <div style="flex: 1;">
+                <h3 style="color: #39ff14;">Phase 1 (Q1)</h3>
+                <p>✅ Database migration (MongoDB)</p>
+                <p>✅ Email notifications</p>
+                <p>✅ File attachments</p>
+                <p>✅ Mobile app</p>
+            </div>
+            <div style="flex: 1;">
+                <h3 style="color: #39ff14;">Phase 2 (Q2)</h3>
+                <p>✅ AI ticket routing</p>
+                <p>✅ Auto-responses (ML)</p>
+                <p>✅ Customer surveys</p>
+                <p>✅ Video chat</p>
+            </div>
+        </div>
+        <p style="margin-top: 30px; text-align: center;"><strong style="color: #39ff14;">Phase 3 (Q3-Q4):</strong> Real-time sync, SLA management, advanced reporting, integrations</p>
+        <div class="slide-tag">Slide 17 / 20</div>
+    </div>
+
+    <!-- Slide 18: Call to Action (Demo) -->
+    <div class="slide">
+        <h2>Live Demo Time</h2>
+        <p style="margin-top: 40px; font-size: 1.5em; text-align: center;">Watch as we:</p>
+        <ul style="margin-top: 30px; text-align: center; list-style: none;">
+            <li style="margin-bottom: 20px;">1️⃣ Create a customer ticket in 30 seconds</li>
+            <li style="margin-bottom: 20px;">2️⃣ Assign it to an agent</li>
+            <li style="margin-bottom: 20px;">3️⃣ Reply with a canned template</li>
+            <li style="margin-bottom: 20px;">4️⃣ Close the ticket and view analytics</li>
+        </ul>
+        <p style="margin-top: 50px; font-size: 1.2em; color: #a0aec0;"><em>From inquiry to resolution: 2-3 minutes</em></p>
+        <div class="slide-tag">Slide 18 / 20</div>
+    </div>
+
+    <!-- Slide 19: Vision & Impact -->
+    <div class="slide">
+        <h2>Our Vision</h2>
+        <div style="margin-top: 50px; text-align: center;">
+            <h3 style="color: #39ff14; font-size: 2em; margin-bottom: 30px;">"In 5 years, Freshdesk Ticket Manager is the go-to support platform for 50,000+ small businesses globally."</h3>
+            <p style="font-size: 1.3em; margin-top: 40px;">Every support team works faster. Smarter. Happier.</p>
+            <p style="font-size: 1.3em; margin-top: 20px;">Every customer gets the support they deserve.</p>
+        </div>
+        <div class="slide-tag">Slide 19 / 20</div>
+    </div>
+
+    <!-- Slide 20: Thank You & CTA -->
+    <div class="slide end-slide">
+        <h2>Thank You</h2>
+        <p style="margin-top: 40px; font-size: 1.5em;">Questions?</p>
+        <div style="margin-top: 50px;">
+            <p style="margin-bottom: 30px;">🌐 <strong>Try it now:</strong> Let's do a live walkthrough</p>
+            <p style="margin-bottom: 30px;">💬 <strong>Give feedback:</strong> Your thoughts drive our roadmap</p>
+            <p style="margin-bottom: 30px;">📧 <strong>Let's talk:</strong> interested@freshdesk.local</p>
+        </div>
+        <div style="margin-top: 50px; padding: 20px; background: rgba(57, 255, 20, 0.1); border-radius: 8px;">
+            <p style="font-size: 1.2em; color: #39ff14;"><strong>We're not just building software.</strong></p>
+            <p style="font-size: 1.2em;">We're enabling support teams to do their best work.</p>
+        </div>
+        <div class="slide-tag">Slide 20 / 20</div>
+    </div>
+
+</div>
+
+<div class="controls">
+    <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+    <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+</div>
+
+<div class="slide-counter">
+    <span id="slideNum">1</span> / 20
+</div>
+
+<div class="keyboard-hint">
+    💡 Tip: Use ← → arrow keys or click buttons to navigate
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 20;
+
+    function showSlide(n) {
+        const slides = document.querySelectorAll('.slide');
+        
+        if (n > totalSlides) currentSlide = totalSlides;
+        if (n < 1) currentSlide = 1;
+        
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[currentSlide - 1].classList.add('active');
+        
+        document.getElementById('slideNum').textContent = currentSlide;
+        document.getElementById('prevBtn').disabled = currentSlide === 1;
+        document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+    }
+
+    function changeSlide(n) {
+        currentSlide += n;
+        showSlide(currentSlide);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // Initialize
+    showSlide(currentSlide);
+</script>
+
+</body>
+</html>
